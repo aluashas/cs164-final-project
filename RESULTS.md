@@ -6,11 +6,11 @@ All numbers below come from `run_experiments.py` (random seed 164). A **call** i
 
 Median calls (median run time in ms) over 20 random starts in [−3, 3]². Every method succeeded on every start.
 
-| Function | Nelder–Mead | BFGS | Adam |
-|---|---|---|---|
-| Booth | 101 (0.9) | 24 (0.1) | 3,566 (22.6) |
-| Himmelblau | 108 (0.8) | 43 (0.2) | 576 (3.6) |
-| Rosenbrock | 142 (1.6) | 98 (0.8) | 10,436 (122.4) |
+| Function | Nelder–Mead | BFGS |
+|---|---|---|
+| Booth | 101 (0.9) | 24 (0.1) |
+| Himmelblau | 108 (1.0) | 43 (0.2) |
+| Rosenbrock | 142 (2.0) | 98 (0.9) |
 
 ![Paths and convergence on Rosenbrock](results/fig1_paths.png)
 
@@ -18,15 +18,15 @@ Median calls (median run time in ms) over 20 random starts in [−3, 3]². Every
 
 ## 2. Changing Rosenbrock's valley steepness b (n = 2, 20 starts)
 
-| b | Nelder–Mead | BFGS | Adam |
-|---|---|---|---|
-| 1 | 96 | 40 | 2,629 |
-| 3 | 101 | 49 | 3,950 |
-| 10 | 109 | 66 | 5,991 |
-| 30 | 119 | 84 | 8,071 |
-| 100 | 142 | 98 | 10,436 |
-| 300 | 170 | 139 | 14,847 |
-| 1000 | 225 | 182 | 20,000 (50% success) |
+| b | Nelder–Mead | BFGS |
+|---|---|---|
+| 1 | 96 | 40 |
+| 3 | 101 | 49 |
+| 10 | 109 | 66 |
+| 30 | 119 | 84 |
+| 100 | 142 | 98 |
+| 300 | 170 | 139 |
+| 1000 | 225 | 182 |
 
 ## 3. Changing the number of variables n (b = 100, 10 starts in [0, 2]ⁿ)
 
@@ -42,18 +42,7 @@ Median calls (median run time in ms) over 20 random starts in [−3, 3]². Every
 
 *Median calls as Rosenbrock gets steeper (left) and higher-dimensional (right).*
 
-## 4. Changing Adam's step size α (20 starts)
-
-| α | Rosenbrock success | Rosenbrock calls | Himmelblau success | Himmelblau calls |
-|---|---|---|---|---|
-| 0.001 | 85% | 18,397 | 100% | 5,182 |
-| 0.003 | 100% | 14,203 | 100% | 2,104 |
-| 0.01 | 100% | 10,436 | 100% | 576 |
-| 0.03 | 100% | 7,181 | 100% | 351 |
-| 0.1 | 95% | 4,198 | 100% | 333 |
-| 0.3 | 95% | 2,259 | 100% | 326 |
-
-## 5. Constrained problem: Rosenbrock inside a disk of radius r
+## 4. Constrained problem: Rosenbrock inside a disk of radius r
 
 For r = 1: x* = (0.78642, 0.61770), f* = 0.045675, μ* = 0.12150, KKT residual ‖∇f(x*) + 2μ*x*‖ = 9.0e-09. SciPy SLSQP gives (0.78642, 0.61770).
 
@@ -103,7 +92,7 @@ All 37 radii from 0.20 to 2.00:
 
 *Left: the constrained optimum as the disk grows. Right: μ* from the algorithm against −(1/2r) df*/dr.*
 
-## 6. Changing the starting penalty ρ₀ (r = 1)
+## 5. Changing the starting penalty ρ₀ (r = 1)
 
 | ρ₀ | outer rounds | calls | μ* | distance to SLSQP |
 |---|---|---|---|---|

@@ -12,22 +12,22 @@ w("All numbers below come from `run_experiments.py` (random seed 164). "
 
 w("## 1. Head-to-head on the three test functions\n")
 w("Median calls (median run time in ms) over 20 random starts in [−3, 3]². Every method succeeded on every start.\n")
-w("| Function | Nelder–Mead | BFGS | Adam |")
-w("|---|---|---|---|")
+w("| Function | Nelder–Mead | BFGS |")
+w("|---|---|---|")
 t1 = {(r["function"], r["method"]): r for r in d["table1"]}
 for f in ["Booth", "Himmelblau", "Rosenbrock"]:
-    cells = [f"{t1[(f, m)]['median_evals']:,} ({t1[(f, m)]['median_ms']:.1f})" for m in ["Nelder-Mead", "BFGS", "Adam"]]
+    cells = [f"{t1[(f, m)]['median_evals']:,} ({t1[(f, m)]['median_ms']:.1f})" for m in ["Nelder-Mead", "BFGS"]]
     w(f"| {f} | " + " | ".join(cells) + " |")
 w("\n![Paths and convergence on Rosenbrock](results/fig1_paths.png)\n")
 w("*Paths from (−1.2, 1) on Rosenbrock, and the best f found so far against the number of calls.*\n")
 
 w("## 2. Changing Rosenbrock's valley steepness b (n = 2, 20 starts)\n")
-w("| b | Nelder–Mead | BFGS | Adam |")
-w("|---|---|---|---|")
+w("| b | Nelder–Mead | BFGS |")
+w("|---|---|---|")
 A = d["studyA_b"]
 for i in range(len(A["BFGS"])):
     row = []
-    for m in ["Nelder-Mead", "BFGS", "Adam"]:
+    for m in ["Nelder-Mead", "BFGS"]:
         r = A[m][i]
         row.append(f"{r['median_evals']:,}" + ("" if r["success"] == 100 else f" ({r['success']}% success)"))
     w(f"| {A['BFGS'][i]['b']} | " + " | ".join(row) + " |")
@@ -43,14 +43,7 @@ for i in range(len(Bn["BFGS"])):
 w("\n![Parameter studies](results/fig2_params.png)\n")
 w("*Median calls as Rosenbrock gets steeper (left) and higher-dimensional (right).*\n")
 
-w("## 4. Changing Adam's step size α (20 starts)\n")
-w("| α | Rosenbrock success | Rosenbrock calls | Himmelblau success | Himmelblau calls |")
-w("|---|---|---|---|---|")
-for r in d["studyC_adam_alpha"]:
-    w(f"| {r['alpha']} | {r['Rosenbrock_success']}% | {r['Rosenbrock_evals']:,} | {r['Himmelblau_success']}% | {r['Himmelblau_evals']:,} |")
-w("")
-
-w("## 5. Constrained problem: Rosenbrock inside a disk of radius r\n")
+w("## 4. Constrained problem: Rosenbrock inside a disk of radius r\n")
 k = d["kkt_r1"]
 w(f"For r = 1: x* = ({k['x'][0]:.5f}, {k['x'][1]:.5f}), f* = {k['f']:.6f}, μ* = {k['mu']:.5f}, "
   f"KKT residual ‖∇f(x*) + 2μ*x*‖ = {k['stationarity']:.1e}. SciPy SLSQP gives ({k['scipy'][0]:.5f}, {k['scipy'][1]:.5f}).\n")
@@ -64,7 +57,7 @@ for r in d["studyD_disk"]:
 w("\n![Constrained optimum and multiplier](results/fig3_constrained.png)\n")
 w("*Left: the constrained optimum as the disk grows. Right: μ* from the algorithm against −(1/2r) df*/dr.*\n")
 
-w("## 6. Changing the starting penalty ρ₀ (r = 1)\n")
+w("## 5. Changing the starting penalty ρ₀ (r = 1)\n")
 w("| ρ₀ | outer rounds | calls | μ* | distance to SLSQP |")
 w("|---|---|---|---|---|")
 for r in d["studyE_rho0"]:

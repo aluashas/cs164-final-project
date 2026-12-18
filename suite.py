@@ -2,8 +2,7 @@
 # Algorithms (all written from scratch with numpy):
 #   1. Nelder-Mead simplex      (derivative-free)        Kochenderfer & Wheeler 7.5
 #   2. BFGS quasi-Newton        (gradient only)          Kochenderfer & Wheeler 6.3
-#   3. Adam                     (adaptive gradient)      Kochenderfer & Wheeler 5.8
-#   4. Augmented Lagrangian     (CONSTRAINED, g(x)<=0)   Kochenderfer & Wheeler 10.8, Nocedal & Wright ch. 17
+#   3. Augmented Lagrangian     (CONSTRAINED, g(x)<=0)   Kochenderfer & Wheeler 10.8, Nocedal & Wright ch. 17
 # SciPy is used ONLY to double-check answers, never to produce them.
 
 import numpy as np
@@ -141,25 +140,7 @@ def bfgs(f, grad, x0, tol=1e-6, max_iter=5000):
     return x, np.array(path)
 
 
-# ---------------------------------------------------------------- 3. Adam
-def adam(grad, x0, alpha=0.01, b1=0.9, b2=0.999, eps=1e-8, tol=1e-6, max_iter=20000):
-    """Momentum (first moment v) + per-coordinate step scaling (second moment s)."""
-    x = np.asarray(x0, float)
-    v = np.zeros_like(x); s = np.zeros_like(x)
-    path = [x.copy()]
-    for k in range(1, max_iter + 1):
-        g = grad(x)
-        if np.linalg.norm(g) < tol:
-            break
-        v = b1 * v + (1 - b1) * g
-        s = b2 * s + (1 - b2) * g * g
-        vh, sh = v / (1 - b1 ** k), s / (1 - b2 ** k)   # bias correction
-        x = x - alpha * vh / (np.sqrt(sh) + eps)
-        path.append(x.copy())
-    return x, np.array(path)
-
-
-# ---------------------------------------------------------------- 4. Augmented Lagrangian
+# ---------------------------------------------------------------- 3. Augmented Lagrangian
 def augmented_lagrangian(f, grad, g, g_grad, x0, rho=10.0, growth=2.0, mu=0.0,
                          tol=1e-8, max_outer=50):
     """min f(x) s.t. g(x) <= 0. Inner problem solved with our own BFGS.

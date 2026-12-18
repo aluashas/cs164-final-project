@@ -11,7 +11,7 @@ rng = np.random.default_rng(164)
 OUT_DIR = "results"
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT = {}
-COL = {"Nelder-Mead": "#257de0", "BFGS": "#f47230", "Adam": "#00b894"}
+COL = {"Nelder-Mead": "#257de0", "BFGS": "#f47230"}
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
@@ -24,15 +24,13 @@ FUNCS = {
 }
 
 
-def run(method, f, gr, x0, alpha=0.01):
+def run(method, f, gr, x0):
     c = Counted(f, gr)
     t = time.perf_counter()
     if method == "Nelder-Mead":
         x, _ = nelder_mead(c.f, x0, counter=c)
-    elif method == "BFGS":
-        x, _ = bfgs(c.f, c.grad, x0)
     else:
-        x, _ = adam(c.grad, x0, alpha=alpha)
+        x, _ = bfgs(c.f, c.grad, x0)
     return x, c.evals, 1000 * (time.perf_counter() - t)
 
 
@@ -40,7 +38,7 @@ def success(x, mins):
     return np.min(np.linalg.norm(mins - x, axis=1)) < 1e-3
 
 
-METHODS = ["Nelder-Mead", "BFGS", "Adam"]
+METHODS = ["Nelder-Mead", "BFGS"]
 STARTS = rng.uniform(-3, 3, size=(20, 2))
 
 # ---------------------------------------------------------------- Table 1: 3 methods x 3 functions
@@ -79,19 +77,6 @@ for n in ns:
         studyB[m].append(dict(n=n, success=int(100 * np.mean([np.linalg.norm(x - 1) < 1e-3 for x, _, _ in res])),
                               median_evals=int(np.median([e for _, e, _ in res]))))
 OUT["studyB_n"] = studyB
-
-# ---------------------------------------------------------------- Study C: Adam learning rate
-alphas = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3]
-studyC = []
-for a in alphas:
-    row = dict(alpha=a)
-    for fname in ["Rosenbrock", "Himmelblau"]:
-        f, gr, mins = FUNCS[fname]
-        res = [run("Adam", f, gr, x0, alpha=a) for x0 in STARTS]
-        row[fname + "_success"] = int(100 * np.mean([success(x, mins) for x, _, _ in res]))
-        row[fname + "_evals"] = int(np.median([e for _, e, _ in res]))
-    studyC.append(row)
-OUT["studyC_adam_alpha"] = studyC
 
 # ---------------------------------------------------------------- Study D: constrained Rosenbrock on a disk of radius r
 def solve_disk(r, rho=10.0, growth=2.0):
@@ -158,10 +143,8 @@ for m in METHODS:
     c = Counted(f_log, g_log)
     if m == "Nelder-Mead":
         _, p = nelder_mead(c.f, x0, counter=c)
-    elif m == "BFGS":
-        _, p = bfgs(c.f, c.grad, x0)
     else:
-        _, p = adam(c.grad, x0, alpha=0.01)
+        _, p = bfgs(c.f, c.grad, x0)
     paths[m] = p
     curves[m] = np.minimum.accumulate(np.array(log))
 for m in METHODS:
@@ -178,7 +161,7 @@ for m in METHODS:
                  textcoords="offset points", color=INK, fontsize=7, va="center")
 ax2.set_xlabel("function + gradient calls"); ax2.set_ylabel("best $f$ so far  ($f^*=0$)")
 ax2.set_title("(b) Error vs. cost", loc="left", fontsize=9)
-ax2.grid(True, color=GRID, lw=0.6); ax2.set_xlim(1, 2e4)
+ax2.grid(True, color=GRID, lw=0.6); ax2.set_xlim(1, 400)
 fig.tight_layout(); fig.savefig(os.path.join(OUT_DIR, "fig1_paths.png"), dpi=200); plt.close(fig)
 
 # Figure 2: parameter studies b and n

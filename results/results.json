@@ -5,7 +5,7 @@
    "method": "Nelder-Mead",
    "success": 100,
    "median_evals": 101,
-   "median_ms": 0.9
+   "median_ms": 0.93
   },
   {
    "function": "Booth",
@@ -15,18 +15,11 @@
    "median_ms": 0.13
   },
   {
-   "function": "Booth",
-   "method": "Adam",
-   "success": 100,
-   "median_evals": 3566,
-   "median_ms": 22.6
-  },
-  {
    "function": "Himmelblau",
    "method": "Nelder-Mead",
    "success": 100,
    "median_evals": 108,
-   "median_ms": 0.81,
+   "median_ms": 0.98,
    "minima_found": 4
   },
   {
@@ -34,15 +27,7 @@
    "method": "BFGS",
    "success": 100,
    "median_evals": 43,
-   "median_ms": 0.19,
-   "minima_found": 4
-  },
-  {
-   "function": "Himmelblau",
-   "method": "Adam",
-   "success": 100,
-   "median_evals": 576,
-   "median_ms": 3.57,
+   "median_ms": 0.21,
    "minima_found": 4
   },
   {
@@ -50,21 +35,14 @@
    "method": "Nelder-Mead",
    "success": 100,
    "median_evals": 142,
-   "median_ms": 1.6
+   "median_ms": 1.97
   },
   {
    "function": "Rosenbrock",
    "method": "BFGS",
    "success": 100,
    "median_evals": 98,
-   "median_ms": 0.82
-  },
-  {
-   "function": "Rosenbrock",
-   "method": "Adam",
-   "success": 100,
-   "median_evals": 10436,
-   "median_ms": 122.4
+   "median_ms": 0.93
   }
  ],
  "studyA_b": {
@@ -141,43 +119,6 @@
     "success": 100,
     "median_evals": 182
    }
-  ],
-  "Adam": [
-   {
-    "b": 1,
-    "success": 100,
-    "median_evals": 2629
-   },
-   {
-    "b": 3,
-    "success": 100,
-    "median_evals": 3950
-   },
-   {
-    "b": 10,
-    "success": 100,
-    "median_evals": 5991
-   },
-   {
-    "b": 30,
-    "success": 100,
-    "median_evals": 8071
-   },
-   {
-    "b": 100,
-    "success": 100,
-    "median_evals": 10436
-   },
-   {
-    "b": 300,
-    "success": 100,
-    "median_evals": 14847
-   },
-   {
-    "b": 1000,
-    "success": 50,
-    "median_evals": 20000
-   }
   ]
  },
  "studyB_n": {
@@ -236,50 +177,6 @@
    }
   ]
  },
- "studyC_adam_alpha": [
-  {
-   "alpha": 0.001,
-   "Rosenbrock_success": 85,
-   "Rosenbrock_evals": 18397,
-   "Himmelblau_success": 100,
-   "Himmelblau_evals": 5182
-  },
-  {
-   "alpha": 0.003,
-   "Rosenbrock_success": 100,
-   "Rosenbrock_evals": 14203,
-   "Himmelblau_success": 100,
-   "Himmelblau_evals": 2104
-  },
-  {
-   "alpha": 0.01,
-   "Rosenbrock_success": 100,
-   "Rosenbrock_evals": 10436,
-   "Himmelblau_success": 100,
-   "Himmelblau_evals": 576
-  },
-  {
-   "alpha": 0.03,
-   "Rosenbrock_success": 100,
-   "Rosenbrock_evals": 7181,
-   "Himmelblau_success": 100,
-   "Himmelblau_evals": 351
-  },
-  {
-   "alpha": 0.1,
-   "Rosenbrock_success": 95,
-   "Rosenbrock_evals": 4198,
-   "Himmelblau_success": 100,
-   "Himmelblau_evals": 333
-  },
-  {
-   "alpha": 0.3,
-   "Rosenbrock_success": 95,
-   "Rosenbrock_evals": 2259,
-   "Himmelblau_success": 100,
-   "Himmelblau_evals": 326
-  }
- ],
  "studyD_disk": [
   {
    "r": 0.2,
